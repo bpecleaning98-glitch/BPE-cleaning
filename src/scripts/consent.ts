@@ -85,13 +85,22 @@ banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach(button => b
 // External embeds have no src until an informed click, including when JavaScript is off.
 document.querySelectorAll<HTMLIFrameElement>('iframe[data-external-src]').forEach(frame => {
   frame.hidden = true;
+  // Name the actual provider instead of a generic "Google or Vimeo", which
+  // read to a visitor as a debug message rather than a choice.
+  const src = frame.dataset.externalSrc!;
+  const isMap = /google\.[a-z.]+\/maps/.test(src);
+  const provider = isMap ? 'Google Maps' : /vimeo\./.test(src) ? 'Vimeo' : /youtube/.test(src) ? 'YouTube' : 'an outside provider';
+  const owner = isMap ? 'Google' : provider;
   const placeholder = document.createElement('div');
   placeholder.className = 'external-consent';
+  const title = document.createElement('p');
+  title.className = 'ec-title';
+  title.textContent = isMap ? 'See the map' : 'Watch the video';
   const text = document.createElement('p');
-  text.textContent = 'This content is provided by Google or Vimeo. Loading it shares your IP address with the provider and may allow its cookies.';
+  text.textContent = `The ${isMap ? 'map' : 'video'} is shown by ${provider}. Opening it shares your IP address with ${owner}, which may set its own cookies.`;
   const button = document.createElement('button');
-  button.type = 'button'; button.textContent = 'Load external content';
-  button.addEventListener('click', () => { frame.src = frame.dataset.externalSrc!; frame.hidden = false; placeholder.remove(); });
-  const link = document.createElement('a'); link.href = '/cookies/'; link.textContent = 'About external content';
-  placeholder.append(text, button, link); frame.before(placeholder);
+  button.type = 'button'; button.textContent = isMap ? 'Show the map' : 'Play the video';
+  button.addEventListener('click', () => { frame.src = src; frame.hidden = false; placeholder.remove(); });
+  const link = document.createElement('a'); link.href = '/cookies/'; link.textContent = 'How we handle outside content';
+  placeholder.append(title, text, button, link); frame.before(placeholder);
 });

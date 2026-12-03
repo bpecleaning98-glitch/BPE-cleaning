@@ -197,10 +197,10 @@ const jsonLd = graph(
         </p>
       </div>
 
-      <div class="mt-14 border-t border-ink/15">
+      <div class="mt-14 flex flex-col gap-2">
         {rooms.map((room, i) => (
           <article
-            class="border-b border-ink/15 py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10"
+            class="py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10"
             data-reveal
             style={`--d: ${0.06 * i}s`}
           >
@@ -211,7 +211,7 @@ const jsonLd = graph(
               <h3 class="h-serif text-2xl text-ink md:text-[1.75rem]">{room.title}</h3>
               <ul class="mt-6 max-w-2xl">
                 {room.items.map((item) => (
-                  <li class="border-t border-ink/10 py-4 text-base leading-relaxed text-ink/75 first:border-t-0 first:pt-0">
+                  <li class="py-2.5 text-base leading-relaxed text-ink/75 first:pt-0">
                     {item}
                   </li>
                 ))}
@@ -232,14 +232,14 @@ const jsonLd = graph(
         <span class="line-mask"><span style="--d: 0.1s">saves you a <span class="accent-word text-gold-soft">day</span></span></span>
       </h2>
 
-      <div class="mt-14 border-t border-cream/15">
+      <div class="mt-14 flex flex-col gap-2">
         {steps.map((step, i) => (
           <div
-            class="grid grid-cols-[2.6rem_1fr] items-baseline gap-x-6 border-b border-cream/15 py-8 md:grid-cols-[3.2rem_1fr_1.4fr] md:gap-x-10"
+            class="grid grid-cols-[4rem_1fr] items-baseline gap-x-6 py-8 md:grid-cols-[5.5rem_1fr_1.4fr] md:gap-x-10"
             data-reveal
             style={`--d: ${0.05 * i}s`}
           >
-            <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-gold">
+            <span class="row-num row-num-dark">
               {String(i + 1).padStart(2, '0')}
             </span>
             <h3 class="display text-xl md:text-2xl">{step.title}</h3>
@@ -262,9 +262,9 @@ const jsonLd = graph(
         close arguments before they start, because they are dated and specific
         where memory is neither. Five minutes covers it:
       </p>
-      <ul class="mt-8 max-w-2xl border-t border-ink/15" data-reveal>
+      <ul class="mt-8 max-w-2xl" data-reveal>
         {photos.map((photo, i) => (
-          <li class="grid grid-cols-[2.6rem_1fr] gap-x-6 border-b border-ink/15 py-4 text-base leading-relaxed text-ink/75">
+          <li class="grid grid-cols-[2.6rem_1fr] gap-x-6 py-2.5 text-base leading-relaxed text-ink/75">
             <span class="font-sans text-[0.7rem] font-medium leading-6 tabular-nums text-gold-deep">
               {String(i + 1).padStart(2, '0')}
             </span>
@@ -277,7 +277,7 @@ const jsonLd = graph(
         copies until the deposit is back in your account.
       </p>
 
-      <div class="mt-16 border-t border-ink/15 pt-12 md:mt-20">
+      <div class="mt-16 pt-12 md:mt-20">
         <h2 class="h-serif text-2xl text-ink md:text-[1.75rem]" data-reveal>
           When hiring it out beats doing it yourself
         </h2>

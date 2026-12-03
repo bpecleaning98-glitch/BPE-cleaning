@@ -159,7 +159,7 @@ const jsonLd = graph(
         </div>
       </article>
 
-      <article class="border-t border-ink/12 py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
+      <article class="py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
         <p class="font-sans text-[0.7rem] font-medium tabular-nums text-gold-deep">02</p>
         <div>
           <h2 class="h-serif text-2xl text-ink md:text-[1.75rem]">What a deep clean reaches</h2>
@@ -189,7 +189,7 @@ const jsonLd = graph(
         </div>
       </article>
 
-      <article class="border-t border-ink/12 py-10 pb-0 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
+      <article class="py-10 pb-0 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
         <p class="font-sans text-[0.7rem] font-medium tabular-nums text-gold-deep">03</p>
         <div>
           <h2 class="h-serif text-2xl text-ink md:text-[1.75rem]">How often each one makes sense</h2>
@@ -235,14 +235,14 @@ const jsonLd = graph(
         </p>
       </div>
 
-      <div class="border-t border-ink/15">
+      <div class="flex flex-col gap-2">
         {checklist.map((item, i) => (
           <div
-            class="grid grid-cols-[2.6rem_1fr] items-baseline gap-x-6 border-b border-ink/15 py-8 md:grid-cols-[3.2rem_1fr_1.4fr] md:gap-x-10"
+            class="grid grid-cols-[4rem_1fr] items-baseline gap-x-6 py-8 md:grid-cols-[5.5rem_1fr_1.4fr] md:gap-x-10"
             data-reveal
             style={`--d: ${0.06 * i}s`}
           >
-            <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-stone">{String(i + 1).padStart(2, '0')}</span>
+            <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="display text-xl text-ink md:text-2xl">{item.title}</h3>
             <p class="col-start-2 mt-3 text-sm leading-relaxed text-ink/60 md:col-start-3 md:mt-0">{item.body}</p>
           </div>
@@ -268,7 +268,7 @@ const jsonLd = graph(
         <span class="line-mask"><span style="--d: 0.1s">they are two <span class="accent-word text-gold-deep">jobs</span></span></span>
       </h2>
 
-      <div class="mt-14 grid gap-12 border-t border-ink/15 pt-10 lg:grid-cols-2 lg:gap-20">
+      <div class="mt-14 grid gap-12 pt-10 lg:grid-cols-2 lg:gap-20">
         <div data-reveal>
           <p class="font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-stone">Regular cleaning</p>
           <p class="display mt-4 text-3xl text-ink md:text-4xl">{HOURLY.regular.label}</p>
@@ -312,7 +312,7 @@ const jsonLd = graph(
         <a href="/prices/" class="font-medium text-gold-deep underline decoration-gold/40 underline-offset-4 transition-colors hover:text-ink">prices page</a>.
       </p>
 
-      <div class="mt-14 border-t border-ink/15 pt-10" data-reveal>
+      <div class="mt-14 pt-10" data-reveal>
         <p class="max-w-2xl text-base leading-relaxed text-ink/75">
           The short version: if the eight spots above are broadly passing, a
           regular schedule will keep them passing. If they are failing, one deep

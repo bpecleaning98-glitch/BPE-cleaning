@@ -52,15 +52,15 @@ const jsonLd = graph(breadcrumbs([{ name: 'Services', path: PATHS.services }], A
 
   <section class="section-pad bg-porcelain">
     <div class="container-wide">
-      <div class="border-t border-ink/15">
+      <div class="flex flex-col gap-2">
         {rows.map((row, i) => (
           <a
             href={row.slug}
-            class="group grid grid-cols-[2.6rem_1fr] items-center gap-x-5 gap-y-6 border-b border-ink/15 py-10 md:grid-cols-[3.2rem_220px_1fr_auto_auto] md:gap-x-10 md:py-12"
+            class="group grid grid-cols-[4rem_1fr] items-center gap-x-5 gap-y-6 py-10 md:grid-cols-[5.5rem_220px_1fr_auto_auto] md:gap-x-10 md:py-12"
             data-reveal
             style={`--d: ${0.06 * i}s`}
           >
-            <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-stone">{row.nr}</span>
+            <span class="row-num">{row.nr}</span>
             <span class="media-zoom frame-hover order-last col-span-2 block overflow-hidden border border-ink/10 md:order-none md:col-span-1">
               <span class="block" data-drift>
                 <Image

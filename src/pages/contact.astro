@@ -54,15 +54,18 @@ const jsonLd = graph(
   {/* Headline straight into the form, no kicker and no buttons above it.
       pt-36 clears the fixed header without the old hero's dead band. */}
   <section data-first-screen="light" class="bg-porcelain pb-20 pt-36 md:pb-28 md:pt-44">
+    {/* Centred on the page, like the enquiries band below it (Artiom, 3 Dec):
+        the left-anchored column left half the screen empty on a desktop. The
+        form keeps its fields left-aligned inside the centred column. */}
     <div class="container-wide">
-      <h1 class="display-caps max-w-3xl text-[clamp(2.3rem,6.4vw,4.6rem)] leading-[1.06] text-ink">
+      <h1 class="display-caps mx-auto max-w-4xl text-center text-[clamp(2.3rem,6.4vw,4.6rem)] leading-[1.06] text-ink">
         Every clean begins <span class="accent-word text-[0.78em] text-gold-deep">with a</span> conversation
       </h1>
-      <p class="mt-8 max-w-xl text-base leading-relaxed text-ink/65">
+      <p class="mx-auto mt-8 max-w-xl text-center text-base leading-relaxed text-ink/65">
         Tell us the property, the service and roughly when. {ESTIMATE_NOTE}
       </p>
 
-      <div class="mt-14 max-w-3xl md:mt-20">
+      <div class="mx-auto mt-14 max-w-3xl md:mt-20">
         <QuoteForm />
       </div>
     </div>
@@ -103,23 +106,23 @@ const jsonLd = graph(
   {/* Where we go, then the map. Their location block, our version of it: we
       are a mobile team, so the "address" is the ground we cover. */}
   <section class="bg-porcelain py-20 md:py-28">
-    <div class="container-wide">
-      <h2 class="display-caps max-w-2xl text-[clamp(2.1rem,5.4vw,3.6rem)] leading-[1.08] text-ink">
+    <div class="container-wide text-center">
+      <h2 class="display-caps mx-auto max-w-2xl text-[clamp(2.1rem,5.4vw,3.6rem)] leading-[1.08] text-ink">
         Where we <span class="accent-word text-[0.8em] text-gold-deep">come to</span> you
       </h2>
 
-      <div class="mt-10 font-sans text-base leading-[1.9] text-ink/80">
+      <div class="mx-auto mt-10 max-w-2xl font-sans text-base leading-[1.9] text-ink/80">
         <p class="text-ink">{dublin?.name}, city and county</p>
         <p>{rest.map((c) => c.name).join(', ')}</p>
       </div>
 
-      <p class="mt-8 font-sans text-base leading-relaxed text-ink/80">
+      <p class="mx-auto mt-8 max-w-xl font-sans text-base leading-relaxed text-ink/80">
         We come to your home, office or rental. Send the address or the Eircode and we will
         confirm we reach you.
       </p>
 
       {/* No third-party connection until the visitor requests the map. */}
-      <div class="mt-14 border border-ink/15">
+      <div class="mt-14 text-left">
         <iframe
           data-external-src={mapSrc}
           title="Map of Dublin, Ireland, the main service area of BPE Cleaning Services"

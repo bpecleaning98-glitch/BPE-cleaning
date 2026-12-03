@@ -172,7 +172,7 @@ const inlineLink = 'text-gold-deep underline underline-offset-2 transition-color
         is what a five star cleanliness rating is made of.
       </p>
 
-      <div class="mt-16 border-t border-ink/15 pt-12" data-reveal>
+      <div class="mt-16 pt-12" data-reveal>
         <h2 class="display text-[clamp(1.8rem,3.6vw,2.8rem)] text-ink">
           The first five minutes decide the review
         </h2>
@@ -185,14 +185,14 @@ const inlineLink = 'text-gold-deep underline underline-offset-2 transition-color
         </p>
       </div>
 
-      <div class="mt-10 border-t border-ink/15">
+      <div class="mt-10 flex flex-col gap-2">
         {touchpoints.map((item, i) => (
           <div
-            class="grid grid-cols-[2.6rem_1fr] items-baseline gap-x-6 border-b border-ink/15 py-7 md:grid-cols-[3.2rem_1fr_1.4fr] md:gap-x-10"
+            class="grid grid-cols-[4rem_1fr] items-baseline gap-x-6 py-7 md:grid-cols-[5.5rem_1fr_1.4fr] md:gap-x-10"
             data-reveal
             style={`--d: ${0.06 * i}s`}
           >
-            <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-stone">{String(i + 1).padStart(2, '0')}</span>
+            <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="display text-xl text-ink md:text-2xl">{item.title}</h3>
             <p class="col-start-2 mt-3 text-sm leading-relaxed text-ink/60 md:col-start-3 md:mt-0">{item.text}</p>
           </div>
@@ -218,14 +218,14 @@ const inlineLink = 'text-gold-deep underline underline-offset-2 transition-color
         </p>
       </div>
 
-      <div class="border-t border-ink/15">
+      <div class="flex flex-col gap-2">
         {checklist.map((item, i) => (
           <div
-            class="grid grid-cols-[2.6rem_1fr] items-baseline gap-x-6 border-b border-ink/15 py-7 md:grid-cols-[3.2rem_1fr_1.4fr] md:gap-x-10"
+            class="grid grid-cols-[4rem_1fr] items-baseline gap-x-6 py-7 md:grid-cols-[5.5rem_1fr_1.4fr] md:gap-x-10"
             data-reveal
             style={`--d: ${0.05 * i}s`}
           >
-            <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-stone">{String(i + 1).padStart(2, '0')}</span>
+            <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="display text-xl text-ink md:text-2xl">{item.title}</h3>
             <p class="col-start-2 mt-3 text-sm leading-relaxed text-ink/60 md:col-start-3 md:mt-0">{item.text}</p>
           </div>
@@ -251,7 +251,7 @@ const inlineLink = 'text-gold-deep underline underline-offset-2 transition-color
         </div>
       </article>
 
-      <article class="mt-10 border-t border-ink/15 py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
+      <article class="mt-10 py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
         <p class="font-sans text-[0.7rem] font-medium tabular-nums text-gold-deep">02</p>
         <div>
           <h2 class="h-serif text-2xl text-ink md:text-[1.75rem]">Damage is found on the changeover, or not at all</h2>
@@ -270,7 +270,7 @@ const inlineLink = 'text-gold-deep underline underline-offset-2 transition-color
         </div>
       </article>
 
-      <article class="border-t border-ink/15 py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
+      <article class="py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
         <p class="font-sans text-[0.7rem] font-medium tabular-nums text-gold-deep">03</p>
         <div>
           <h2 class="h-serif text-2xl text-ink md:text-[1.75rem]">Photograph the reset before you lock up</h2>
@@ -285,7 +285,7 @@ const inlineLink = 'text-gold-deep underline underline-offset-2 transition-color
         </div>
       </article>
 
-      <article class="border-t border-ink/15 py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
+      <article class="py-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
         <p class="font-sans text-[0.7rem] font-medium tabular-nums text-gold-deep">04</p>
         <div>
           <h2 class="h-serif text-2xl text-ink md:text-[1.75rem]">The checklist is easy, the window is not</h2>
@@ -302,7 +302,7 @@ const inlineLink = 'text-gold-deep underline underline-offset-2 transition-color
         </div>
       </article>
 
-      <article class="border-t border-ink/15 pt-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
+      <article class=" pt-10 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
         <p class="font-sans text-[0.7rem] font-medium tabular-nums text-gold-deep">05</p>
         <div>
           <h2 class="h-serif text-2xl text-ink md:text-[1.75rem]">Where BPE fits</h2>

@@ -54,13 +54,13 @@ const jsonLd = graph(breadcrumbs([{ name: 'Guides', path: '/guides/' }], Astro.s
         us or not.
       </p>
 
-      <div class="mt-16 border-t border-ink/15">
+      <div class="mt-16 flex flex-col gap-2">
         {guides.map((guide, i) => (
           <a
             href={guide.href}
-            class="group grid grid-cols-[2.6rem_1fr] items-baseline gap-x-5 border-b border-ink/15 py-8 md:grid-cols-[3.2rem_1fr_auto] md:gap-x-10 md:py-10"
+            class="group grid grid-cols-[4rem_1fr] items-baseline gap-x-5 py-8 md:grid-cols-[5.5rem_1fr_auto] md:gap-x-10 md:py-10"
           >
-            <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-stone">{String(i + 1).padStart(2, '0')}</span>
+            <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
             <span class="min-w-0">
               <span class="display block text-xl text-ink transition-colors duration-300 group-hover:text-gold-deep md:text-2xl">{guide.title}</span>
               <span class="mt-2 block max-w-2xl text-sm leading-relaxed text-ink/60">{guide.blurb}</span>

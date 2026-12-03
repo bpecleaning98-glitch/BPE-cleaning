@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
-.external-consent { padding: 48px 24px; text-align: center; background: #efeae0; color: #191512; font: 14px/1.7 var(--font-sans); }
-.external-consent p { max-width: 520px; margin: 0 auto 20px; }
-.external-consent button { padding: 12px 20px; border: 1px solid #191512; cursor: pointer; }
-.external-consent a { display: block; margin-top: 12px; text-decoration: underline; }
+/* The click-to-load panel that stands in for the Google map until the visitor
+ * asks for it (consent.ts builds it). Laid out as a deliberate map card, not
+ * a grey notice: a title, one plain sentence, a real button. */
+.external-consent { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; min-height: 340px; padding: 56px 24px; text-align: center; background: #efeae0; color: #191512; font: 15px/1.7 var(--font-sans); }
+.external-consent .ec-title { margin: 0; font: 340 clamp(1.6rem, 3vw, 2.2rem)/1.1 var(--font-display); letter-spacing: -0.01em; }
+.external-consent p { max-width: 460px; margin: 0; color: rgb(25 21 18 / 0.7); }
+.external-consent button { margin-top: 6px; padding: 16px 32px; background: #191512; color: #efeae0; font: 600 0.7rem/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; transition: background-color 0.3s; }
+.external-consent button:hover { background: #846439; }
+.external-consent a { font-size: 13px; color: rgb(25 21 18 / 0.6); text-decoration: underline; text-underline-offset: 3px; }
 
 @theme {
   /*
@@ -151,6 +156,21 @@
 
   .hairline {
     @apply block h-px w-full bg-ink/12;
+  }
+
+  /* The index number of a numbered row (01, 02, 03). Set in the display
+   * serif at headline scale, so the number itself is what separates one row
+   * from the next. No rule lines between rows: Artiom wants space and
+   * scale to do that work, never a hairline. Gold deep, not gold, for 4.8:1
+   * on porcelain. Upright Fraunces, because the italic accent cut is
+   * subset to letters only and would pull in a second font file. */
+  .row-num {
+    @apply block font-display font-[300] leading-[0.9] tracking-[-0.02em] text-gold-deep;
+    font-size: clamp(2.4rem, 3.4vw, 3.3rem);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .row-num-dark {
+    @apply text-gold;
   }
 
   /* Buttons v2: sharp, tracked caps, hairline borders. No pills. */

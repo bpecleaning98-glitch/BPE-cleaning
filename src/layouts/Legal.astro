@@ -62,7 +62,7 @@ const jsonLd = graph(breadcrumbs([{ name: crumb, path }], Astro.site));
     <Diamond class="pointer-events-none absolute -right-40 -top-44 h-[38rem] w-[38rem] opacity-[0.05]" aria-hidden="true" />
     <div class="container-x relative">
       {sections.map((section, i) => (
-        <article class="border-t border-ink/12 py-10 first:border-t-0 first:pt-0 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
+        <article class="py-10 first:pt-0 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
           <p class="font-sans text-[0.7rem] font-medium tabular-nums text-gold-deep">
             {String(i + 1).padStart(2, '0')}
           </p>
@@ -72,9 +72,9 @@ const jsonLd = graph(breadcrumbs([{ name: crumb, path }], Astro.site));
               <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink/75" set:html={paragraph} />
             ))}
             {section.list && (
-              <ul class="mt-6 max-w-2xl border-t border-ink/12">
+              <ul class="mt-6 max-w-2xl">
                 {section.list.map((item) => (
-                  <li class="border-b border-ink/12 py-4 text-base leading-relaxed text-ink/75" set:html={item} />
+                  <li class="py-2.5 text-base leading-relaxed text-ink/75" set:html={item} />
                 ))}
               </ul>
             )}
@@ -89,7 +89,7 @@ const jsonLd = graph(breadcrumbs([{ name: crumb, path }], Astro.site));
         </article>
       ))}
 
-      <div class="mt-12 border-t border-ink/12 pt-10" data-reveal>
+      <div class="mt-12 pt-10" data-reveal>
         <p class="kicker">Questions about any of this</p>
         <div class="mt-5 flex flex-wrap items-center gap-4">
           <a href={SITE.phoneHref} class="btn-primary">Call {SITE.phoneDisplay}</a>

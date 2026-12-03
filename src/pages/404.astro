@@ -37,7 +37,7 @@ import { SITE, SERVICES } from '../data/site';
           <a href={SITE.phoneHref} class="btn-outline text-cream">Call {SITE.phoneDisplay}</a>
         </div>
 
-        <ul class="mt-14 grid gap-x-10 gap-y-3 border-t border-cream/15 pt-6 sm:grid-cols-2" data-reveal style="--d: 0.4s">
+        <ul class="mt-14 grid gap-x-10 gap-y-3 pt-6 sm:grid-cols-2" data-reveal style="--d: 0.4s">
           {SERVICES.map((service) => (
             <li>
               <a href={service.slug} class="text-sm text-cream/70 transition-colors hover:text-gold-soft">

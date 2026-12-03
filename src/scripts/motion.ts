@@ -985,17 +985,59 @@ async function boot() {
    * A from() tween, not a set() plus to(): the finished state is what lives
    * in the markup, so a browser that never runs this shows a normal, fully
    * legible quotation. */
+  /* 3 Dec: and now it WRITES itself. The word wave above (0.024s apart,
+   * 0.7s each, with a lift) had thirty words mid-fade at any moment, so the
+   * whole paragraph seemed to appear at once with a band of light sweeping
+   * across it. Artiom asked for the text to come out of nothing, as if it
+   * were being written. So the quote is split into letters and they arrive
+   * left to right at writing speed, each fading in over a quarter second:
+   * a narrow soft edge moving along the line, no lift, no light.
+   *
+   * Words stay unbreakable (nowrap), so the line breaks are exactly the ones
+   * the unsplit quote had. Screen readers get the sentence once, whole, from
+   * a visually hidden copy; the letters themselves are hidden from them. */
   if (ScrollTrigger) {
     quotes.forEach((quote) => {
+      const para = quote.querySelector<HTMLElement>('p');
       const words = quote.querySelectorAll<HTMLElement>('.q-word');
-      if (!words.length) return;
-      gsap.from(words, {
-        opacity: 0,
-        y: 14,
-        duration: 0.7,
-        ease: 'power2.out',
-        stagger: 0.024,
-        scrollTrigger: { trigger: quote, start: 'top 78%', once: true },
+      if (!para || !words.length) return;
+
+      const spoken = document.createElement('span');
+      spoken.className = 'sr-only';
+      spoken.textContent = (para.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+      const letters: HTMLElement[] = [];
+      words.forEach((word) => {
+        const text = (word.textContent ?? '').trim();
+        word.textContent = '';
+        word.setAttribute('aria-hidden', 'true');
+        word.style.whiteSpace = 'nowrap';
+        for (const ch of text) {
+          const letter = document.createElement('span');
+          letter.textContent = ch;
+          word.append(letter);
+          letters.push(letter);
+        }
+        // The space goes OUTSIDE the nowrap word, or there is nowhere left
+        // for the line to break and the quote runs off as one line.
+        word.after(' ');
+      });
+      para.append(spoken);
+
+      // About three and a half seconds for a long reference, never slower
+      // than a brisk hand for a short one.
+      const gap = Math.min(0.03, 3.2 / letters.length);
+      // An explicit set() then to(), not a from(): ScrollTrigger's load-time
+      // refresh cleared the from() state on the homepage, so the letters
+      // ahead of the pen were already showing and blinked out as it reached
+      // them. Hidden first, then written, on every page.
+      gsap.set(letters, { opacity: 0 });
+      gsap.to(letters, {
+        opacity: 1,
+        duration: 0.26,
+        ease: 'power1.out',
+        stagger: gap,
+        scrollTrigger: { trigger: quote, start: 'top 80%', once: true },
       });
     });
 

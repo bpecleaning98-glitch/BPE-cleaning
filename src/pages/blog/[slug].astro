@@ -209,7 +209,7 @@ const jsonLd = graph(
       <div class="mx-auto mt-14 max-w-[46rem] md:mt-20">
         <div class="post-body" set:html={body} />
 
-        <div class="mt-16 border-t border-ink/15 pt-8">
+        <div class="mt-16 pt-8">
           <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
             <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
               <span class="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-stone">
@@ -247,7 +247,7 @@ const jsonLd = graph(
           </a>
         </div>
 
-        <div class="mt-14 grid gap-x-12 gap-y-12 border-t border-ink/15 pt-10 md:grid-cols-3">
+        <div class="mt-14 grid gap-x-12 gap-y-12 pt-10 md:grid-cols-3">
           {related.map((other, i) => (
             <article data-reveal style={`--d: ${0.06 * i}s`}>
               <a href={`/blog/${other.slug}/`} class="media-zoom frame-hover block overflow-hidden border border-ink/10" aria-hidden="true" tabindex="-1">
@@ -300,24 +300,24 @@ const jsonLd = graph(
           </p>
         </div>
 
-        <div class="self-center border-b border-cream/15" data-reveal style="--d: 0.1s">
-          <div class="flex items-baseline justify-between gap-6 border-t border-cream/15 py-5">
+        <div class="self-center" data-reveal style="--d: 0.1s">
+          <div class="flex items-baseline justify-between gap-6 py-3.5">
             <span class="font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-cream/50">Phone</span>
             <a href={SITE.phoneHref} class="font-sans text-sm font-medium text-cream transition-colors duration-300 hover:text-gold-soft">
               {SITE.phoneDisplay}
             </a>
           </div>
-          <div class="flex items-baseline justify-between gap-6 border-t border-cream/15 py-5">
+          <div class="flex items-baseline justify-between gap-6 py-3.5">
             <span class="font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-cream/50">WhatsApp</span>
             <a href={SITE.whatsappHref} rel="noopener" class="font-sans text-sm font-medium text-cream transition-colors duration-300 hover:text-gold-soft">
               Message us
             </a>
           </div>
-          <div class="flex items-baseline justify-between gap-6 border-t border-cream/15 py-5">
+          <div class="flex items-baseline justify-between gap-6 py-3.5">
             <span class="font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-cream/50">Hours</span>
             <span class="font-sans text-sm font-medium text-cream">{SITE.hours}</span>
           </div>
-          <div class="border-t border-cream/15 py-6">
+          <div class="pt-6">
             <a href="/quote/" class="btn-gold w-full sm:w-auto">Get my price</a>
           </div>
         </div>

@@ -31,7 +31,9 @@ interface Props {
 const {
   tone = 'light',
   estimate = true,
-  rule = true,
+  // Off by default since 3 Dec: Artiom does not want a hairline above the
+  // VAT line anywhere on the site. Space separates it from the block above.
+  rule = false,
   reveal = true,
   class: className = '',
 } = Astro.props;

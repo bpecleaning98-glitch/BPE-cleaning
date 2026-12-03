@@ -33,14 +33,14 @@ const features = [
       </p>
     </div>
 
-    <div class="border-t border-ink/15">
+    <div class="flex flex-col gap-2">
       {features.map((feature, i) => (
         <div
-          class="grid grid-cols-[2.6rem_1fr] items-baseline gap-x-6 border-b border-ink/15 py-7 md:grid-cols-[3.2rem_1fr_1.2fr] md:gap-x-10"
+          class="grid grid-cols-[4rem_1fr] items-baseline gap-x-5 py-6 md:grid-cols-[5.5rem_1fr_1.2fr] md:gap-x-10"
           data-reveal
           style={`--d: ${0.06 * i}s`}
         >
-          <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-stone">{String(i + 1).padStart(2, '0')}</span>
+          <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="display text-xl text-ink md:text-2xl">{feature.title}</h3>
           <p class="col-start-2 mt-2 text-sm leading-relaxed text-ink/60 md:col-start-3 md:mt-0">{feature.text}</p>
         </div>

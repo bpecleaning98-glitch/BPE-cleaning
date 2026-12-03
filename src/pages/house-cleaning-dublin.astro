@@ -193,7 +193,7 @@ const jsonLd = serviceGraph('/house-cleaning-dublin/', faqs, Astro.site);
 
           <div class="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-3">
             {facts.map((fact, i) => (
-              <div class="border-t border-ink/15 pt-5" data-reveal style={`--d: ${0.08 * i}s`}>
+              <div class=" pt-5" data-reveal style={`--d: ${0.08 * i}s`}>
                 <p class="display text-[2.6rem] leading-none text-ink">{fact.value}</p>
                 <p class="mt-3 font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-stone">{fact.label}</p>
               </div>
@@ -243,14 +243,14 @@ const jsonLd = serviceGraph('/house-cleaning-dublin/', faqs, Astro.site);
       </div>
 
       <div>
-        <div class="border-t border-ink/15">
+        <div class="flex flex-col gap-2">
           {included.map((item, i) => (
             <div
-              class="grid grid-cols-[2.6rem_1fr] items-baseline gap-x-6 border-b border-ink/15 py-7 md:grid-cols-[3.2rem_1fr_1.2fr] md:gap-x-10"
+              class="grid grid-cols-[4rem_1fr] items-baseline gap-x-6 py-7 md:grid-cols-[5.5rem_1fr_1.2fr] md:gap-x-10"
               data-reveal
               style={`--d: ${0.06 * i}s`}
             >
-              <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-stone">{String(i + 1).padStart(2, '0')}</span>
+              <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="display text-xl text-ink md:text-2xl">{item.title}</h3>
               <p class="col-start-2 mt-2 text-sm leading-relaxed text-ink/60 md:col-start-3 md:mt-0">{item.text}</p>
             </div>
@@ -286,7 +286,7 @@ const jsonLd = serviceGraph('/house-cleaning-dublin/', faqs, Astro.site);
       </div>
 
       {/* The rate itself, one oversized figure */}
-      <div class="mt-14 flex flex-wrap items-end justify-between gap-x-16 gap-y-8 border-t border-cream/15 pt-10" data-reveal>
+      <div class="mt-14 flex flex-wrap items-end justify-between gap-x-16 gap-y-8 pt-10" data-reveal>
         <div>
           <p class="font-sans text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-cream/60">Regular house cleaning</p>
           <p class="display mt-5 text-[3.6rem] leading-none text-cream md:text-[4.4rem]">
@@ -300,15 +300,13 @@ const jsonLd = serviceGraph('/house-cleaning-dublin/', faqs, Astro.site);
       </div>
 
       {/* Schedule columns; Weekly, the best rate, inverts onto porcelain */}
-      <div class="mt-16 grid gap-6 lg:grid-cols-4 lg:gap-0">
+      <div class="mt-16 grid gap-4 lg:grid-cols-4 lg:gap-3">
         {schedules.map((plan, i) => (
           <div
             class:list={[
               'relative flex flex-col p-8 md:p-10',
               i === 0 && 'bg-porcelain text-ink lg:-my-6 lg:py-16 shadow-[0_0_0_1px] shadow-gold/40',
-              i === 1 && 'border border-cream/12 lg:border-x-0',
-              i === 2 && 'border border-cream/12 lg:border-r-0',
-              i === 3 && 'border border-cream/12',
+              i > 0 && 'bg-cream/[0.045]',
             ]}
             data-reveal
             style={`--d: ${0.1 * i}s`}
@@ -323,7 +321,7 @@ const jsonLd = serviceGraph('/house-cleaning-dublin/', faqs, Astro.site);
       </div>
 
       {/* Add-ons as one slim strip */}
-      <div class="mt-16 border-t border-cream/15 pt-8" data-reveal>
+      <div class="mt-16 pt-8" data-reveal>
         <p class="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-cream/50">Add-ons, charged per job</p>
         <div class="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {EXTRAS.map((extra) => (
@@ -335,7 +333,7 @@ const jsonLd = serviceGraph('/house-cleaning-dublin/', faqs, Astro.site);
         </div>
       </div>
 
-      <div class="mt-12 flex flex-col justify-between gap-8 border-t border-cream/15 pt-8 md:flex-row md:items-center" data-reveal>
+      <div class="mt-12 flex flex-col justify-between gap-8 pt-8 md:flex-row md:items-center" data-reveal>
         <p class="max-w-2xl text-sm leading-relaxed text-cream/60">
           Weekly and bi-weekly discounts apply to the recurring clean itself. Add-ons are charged at the
           prices above on the visit you request them.
@@ -418,9 +416,9 @@ const jsonLd = serviceGraph('/house-cleaning-dublin/', faqs, Astro.site);
         </h2>
       </div>
 
-      <div class="border-t border-ink/15">
+      <div class="flex flex-col gap-2">
         {faqs.map((item, i) => (
-          <details class="group border-b border-ink/15" data-reveal style={`--d: ${0.08 * i}s`}>
+          <details class="group bg-ink/[0.035] px-6 transition-colors duration-300 open:bg-ink/[0.06] md:px-8" data-reveal style={`--d: ${0.08 * i}s`}>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
               <span class="font-display text-lg text-ink md:text-xl">{item.q}</span>
               <svg

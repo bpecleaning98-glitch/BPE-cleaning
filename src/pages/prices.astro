@@ -243,18 +243,20 @@ const jsonLd = graph(
           </div>
         </div>
 
-        <nav class="border-t border-ink/15" aria-label="Price list sections">
+        {/* No rule lines between the rows: the big serif number carries the
+            rhythm, and a soft panel slides in under the row on hover. */}
+        <nav class="flex flex-col gap-1 lg:pt-4" aria-label="Price list sections">
           {jump.map((item, i) => (
             <a
               href={item.href}
-              class="group grid grid-cols-[2.6rem_1fr] items-baseline gap-x-6 border-b border-ink/15 py-7 md:grid-cols-[3.2rem_1fr_auto] md:gap-x-10 md:py-8"
+              class="group -mx-5 grid grid-cols-[4rem_1fr] items-baseline gap-x-5 px-5 py-6 transition-colors duration-500 hover:bg-ivory md:-mx-8 md:grid-cols-[5.5rem_1fr_auto] md:gap-x-8 md:px-8 md:py-7"
               data-reveal
               style={`--d: ${0.06 * i}s`}
             >
-              <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-gold-deep">{item.n}</span>
-              <span class="display text-xl text-ink transition-colors duration-300 group-hover:text-gold-deep md:text-2xl">{item.label}</span>
+              <span class="row-num">{item.n}</span>
+              <span class="display text-2xl text-ink transition-colors duration-300 group-hover:text-gold-deep md:text-[2rem]">{item.label}</span>
               <span class="col-start-2 mt-2 flex items-center gap-3 md:col-start-3 md:mt-0">
-                <span class="font-sans text-xs text-ink/65 [font-variant-numeric:tabular-nums]">{item.hint}</span>
+                <span class="font-sans text-sm text-ink/65 [font-variant-numeric:tabular-nums]">{item.hint}</span>
                 <svg
                   class="h-3.5 w-3.5 shrink-0 -translate-x-1 text-gold-deep opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
                   viewBox="0 0 24 24"
@@ -290,14 +292,14 @@ const jsonLd = graph(
         </p>
       </div>
 
-      <div class="mt-14 border-t border-ink/15">
+      <div class="mt-16 flex flex-col gap-2 md:mt-20 md:gap-3">
         {hourly.map((row, i) => (
           <div
-            class="group grid items-baseline gap-x-6 gap-y-4 border-b border-ink/15 py-8 md:grid-cols-[3.2rem_minmax(0,1fr)_auto] md:gap-x-10 md:py-10"
+            class="group grid items-baseline gap-x-6 gap-y-4 py-6 md:grid-cols-[5.5rem_minmax(0,1fr)_auto] md:gap-x-10 md:py-8"
             data-reveal
             style={`--d: ${0.07 * i}s`}
           >
-            <span class="hidden font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-stone md:block">{String(i + 1).padStart(2, '0')}</span>
+            <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
             <div>
               <h3 class="display text-xl text-ink transition-colors duration-300 group-hover:text-gold-deep md:text-2xl">{row.name}</h3>
               <p class="mt-3 max-w-2xl text-sm leading-relaxed text-ink/60">{row.text}</p>
@@ -401,21 +403,24 @@ const jsonLd = graph(
         </div>
       </div>
 
-      <div class="mt-20 grid gap-10 border-t border-cream/15 pt-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-16">
-        <h3 class="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-cream/50" data-reveal>
-          What a fixed price covers
+      {/* No rules above or below this block (Artiom, 3 Dec): the space after
+          the two tables and a lighter panel set it apart instead. */}
+      <div class="mt-24 grid gap-10 bg-cream/[0.04] p-8 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-16 md:p-12 lg:mt-28">
+        <h3 class="display text-[1.7rem] leading-[1.15] text-cream md:text-[2rem]" data-reveal>
+          What a fixed price <span class="accent-word text-gold-soft">covers</span>
         </h3>
-        <ul class="grid gap-x-10 gap-y-3 sm:grid-cols-2">
+        <ul class="grid gap-x-12 gap-y-5 sm:grid-cols-2">
           {included.map((item, i) => (
-            <li class="flex items-start gap-3 text-sm text-cream/70" data-reveal style={`--d: ${0.05 * i}s`}>
+            <li class="flex items-baseline gap-4 text-[0.95rem] leading-relaxed text-cream/80" data-reveal style={`--d: ${0.05 * i}s`}>
+              <span class="h-1.5 w-1.5 shrink-0 translate-y-[-0.15em] rotate-45 bg-gold" aria-hidden="true"></span>
               {item}
             </li>
           ))}
         </ul>
       </div>
 
-      <div class="mt-12 flex flex-col justify-between gap-6 border-t border-cream/15 pt-8 md:flex-row md:items-center" data-reveal>
-        <PriceNote tone="dark" rule={false} reveal={false} estimate={false} />
+      <div class="mt-14 flex flex-col justify-between gap-6 md:flex-row md:items-center" data-reveal>
+        <PriceNote tone="dark" reveal={false} estimate={false} />
         <a href="/quote/" class="btn-gold shrink-0">Get my price</a>
       </div>
     </div>
@@ -514,7 +519,7 @@ const jsonLd = graph(
       <PriceNote class="mt-9" estimate={false} />
 
       {cityStays && (
-        <figure class="mt-20 grid gap-6 border-t border-ink/15 pt-12 md:grid-cols-[auto_1fr] md:gap-10">
+        <figure class="mt-24 grid gap-6 md:mt-32 md:grid-cols-[auto_1fr] md:gap-10">
           <span class="display block select-none text-[5rem] leading-[0.6] text-gold md:text-[7rem]" aria-hidden="true">&ldquo;</span>
           <div class="max-w-3xl">
             <blockquote data-quote-scrub>
@@ -552,14 +557,13 @@ const jsonLd = graph(
         </p>
       </div>
 
-      <div class="mt-14 grid border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Cards on a porcelain fill instead of a grid of rule lines: each
+          extra is an object of its own, the gap between them does the
+          separating (Artiom, 3 Dec). */}
+      <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         {extras.map((extra, i) => (
           <div
-            class:list={[
-              'group border-b border-ink/15 py-8 sm:px-7 lg:py-10',
-              i > 0 && 'lg:border-l lg:border-ink/15',
-              i === 0 && 'sm:pl-0',
-            ]}
+            class="group bg-porcelain p-8 transition-colors duration-500 hover:bg-gold-soft/45 lg:p-9"
             data-reveal
             style={`--d: ${0.08 * i}s`}
           >
@@ -581,14 +585,10 @@ const jsonLd = graph(
       <h3 class="mt-20 font-sans text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-stone" data-reveal>
         Recurring cleaning discounts
       </h3>
-      <div class="mt-4 grid border-t border-ink/15 md:grid-cols-3">
+      <div class="mt-6 grid gap-4 md:grid-cols-3 lg:gap-5">
         {discounts.map((item, i) => (
           <div
-            class:list={[
-              'border-b border-ink/15 py-8 md:border-b-0 md:px-7 md:py-10',
-              i > 0 && 'md:border-l md:border-ink/15',
-              i === 0 && 'md:pl-0',
-            ]}
+            class="bg-porcelain p-8 lg:p-10"
             data-reveal
             style={`--d: ${0.08 * i}s`}
           >
@@ -630,7 +630,7 @@ const jsonLd = graph(
       <Gallery items={DEEP_CLEAN} cols={4} class="mt-14" />
 
       {deepQuote && (
-        <figure class="mt-16 max-w-3xl border-t border-ink/15 pt-8" data-reveal>
+        <figure class="mt-20 max-w-3xl md:mt-24" data-reveal>
           <blockquote>
             <p class="font-display text-lg leading-relaxed text-ink/80 md:text-xl">&ldquo;{deepQuote.quote}&rdquo;</p>
           </blockquote>
@@ -658,9 +658,10 @@ const jsonLd = graph(
         </p>
       </div>
 
-      <div class="border-t border-ink/15">
+      {/* Each question is its own soft panel, spaced apart, no rule lines. */}
+      <div class="flex flex-col gap-3">
         {faqs.map((item, i) => (
-          <details class="group border-b border-ink/15" data-reveal style={`--d: ${0.06 * i}s`}>
+          <details class="group bg-porcelain px-6 transition-colors duration-300 open:bg-gold-soft/35 md:px-8" data-reveal style={`--d: ${0.06 * i}s`}>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
               <span class="font-display text-lg text-ink md:text-xl">{item.q}</span>
               <svg

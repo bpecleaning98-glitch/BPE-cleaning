@@ -193,14 +193,14 @@ const jsonLd = graph(
       </div>
 
       <div>
-        <div class="border-t border-ink/15">
+        <div class="flex flex-col gap-2">
           {steps.map((step, i) => (
             <div
-              class="grid grid-cols-[2.6rem_1fr] items-baseline gap-x-6 border-b border-ink/15 py-7 md:grid-cols-[3.2rem_1fr_1.4fr] md:gap-x-10"
+              class="grid grid-cols-[4rem_1fr] items-baseline gap-x-6 py-7 md:grid-cols-[5.5rem_1fr_1.4fr] md:gap-x-10"
               data-reveal
               style={`--d: ${0.06 * i}s`}
             >
-              <span class="font-sans text-[0.66rem] font-semibold tracking-[0.2em] text-stone">{String(i + 1).padStart(2, '0')}</span>
+              <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="display text-xl text-ink md:text-2xl">{step.title}</h3>
               <p class="col-start-2 mt-2 text-sm leading-relaxed text-ink/60 md:col-start-3 md:mt-0">{step.text}</p>
             </div>
@@ -289,9 +289,9 @@ const jsonLd = graph(
         anything found now gets fixed on the spot. Check these eight places, in any order.
       </p>
 
-      <div class="mt-14 border-t border-ink/12">
+      <div class="mt-14">
         {checks.map((check, i) => (
-          <article class="border-b border-ink/12 py-8 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
+          <article class="py-8 md:grid md:grid-cols-[6rem_1fr] md:gap-10" data-reveal>
             <p class="font-sans text-[0.7rem] font-medium tabular-nums text-gold-deep">
               {String(i + 1).padStart(2, '0')}
             </p>

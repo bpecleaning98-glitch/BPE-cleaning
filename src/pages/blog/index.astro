@@ -177,7 +177,7 @@ const jsonLd = {
         <div class="mt-24 grid gap-x-16 gap-y-14 md:mt-32 md:grid-cols-2 md:gap-y-20">
           {rest.map((post, i) => (
             <article
-              class:list={['border-t border-ink/15 pt-8', i % 2 === 1 && 'md:mt-24']}
+              class:list={[' pt-8', i % 2 === 1 && 'md:mt-24']}
               data-reveal
               style={`--d: ${0.06 * (i % 2)}s`}
             >
