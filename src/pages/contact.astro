@@ -59,7 +59,9 @@ const jsonLd = graph(
         form keeps its fields left-aligned inside the centred column. */}
     <div class="container-wide">
       <h1 class="display-caps mx-auto max-w-4xl text-center text-[clamp(2.3rem,6.4vw,4.6rem)] leading-[1.06] text-ink">
-        Every clean begins <span class="accent-word text-[0.78em] text-gold-deep">with a</span> conversation
+        {/* "with a" never splits: a lone italic "a" opening the second line
+            read as a stray letter (Artiom, 3 Dec). */}
+        Every clean begins <span class="accent-word whitespace-nowrap text-[0.78em] text-gold-deep">with a</span> conversation
       </h1>
       <p class="mx-auto mt-8 max-w-xl text-center text-base leading-relaxed text-ink/65">
         Tell us the property, the service and roughly when. {ESTIMATE_NOTE}
