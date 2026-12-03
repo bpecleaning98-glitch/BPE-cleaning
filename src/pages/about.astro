@@ -9,6 +9,9 @@ import { TESTIMONIALS } from '../data/testimonials';
 import { AIRBNB, END_OF_TENANCY_ROOMS } from '../data/work';
 import HeroPhoto from '../components/HeroPhoto.astro';
 import heroPhoto from '../assets/ai/hero-about.jpg';
+import reviewAirbnb from '../assets/work/airbnb-01.jpg';
+import reviewBuilders from '../assets/work/builders-hall-after.jpg';
+import reviewHome from '../assets/work/eot-after-24.jpg';
 
 /**
  * About page. This is the trust page, so it is held to a stricter standard than
@@ -88,11 +91,19 @@ const otherTestimonials = TESTIMONIALS.filter((t) => t !== leadTestimonial);
 const leadWords = leadTestimonial ? leadTestimonial.quote.split(' ') : [];
 
 /**
- * Monogram for the review cards. Deliberately NOT a profile photo: these are
- * real, named people and companies, and pairing their words with a stock
- * face would be a fabrication. Initials in the brand's own square keep the
- * card personal without inventing anyone.
+ * Photos for the review cards (3 Dec). Real BPE job photos of the kind of work
+ * each reference is about, NOT faces: these are real, named people and
+ * companies, and pairing their words with a stock or generated face would be a
+ * fabrication. When the client sends real photos of the reviewers, with their
+ * consent, swap them in here. Anyone without a photo falls back to initials.
  */
+const reviewPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
+  'City Stays': { src: reviewAirbnb, alt: 'A short-let apartment BPE cleaned, window seat over the city' },
+  'Gareth Robinson': { src: reviewBuilders, alt: 'A hallway BPE cleaned after the builders left' },
+  Becky: { src: reviewHome, alt: 'A living room BPE cleaned, floor and table clear' },
+};
+
+/** Initials, used only for a reference that has no photo yet. */
 const initials = (name: string) =>
   name
     .split(/\s+/)
@@ -348,12 +359,23 @@ const jsonLd = graph(breadcrumbs([{ name: 'About', path: PATHS.about }], Astro.s
               style={`--d: ${0.06 * i}s`}
             >
               <figcaption class="lg:pt-2">
-                <span
-                  class="flex h-14 w-14 items-center justify-center border border-gold/50 bg-porcelain"
-                  aria-hidden="true"
-                >
-                  <span class="font-display text-lg tracking-[0.08em] text-gold-deep">{initials(testimonial.author)}</span>
-                </span>
+                {reviewPhotos[testimonial.author] ? (
+                  <Image
+                    src={reviewPhotos[testimonial.author].src}
+                    alt={reviewPhotos[testimonial.author].alt}
+                    widths={[320, 480, 640]}
+                    sizes="(min-width: 1024px) 15rem, (min-width: 640px) 20rem, 100vw"
+                    class="aspect-[4/3] w-full max-w-[20rem] object-cover lg:max-w-none"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span
+                    class="flex h-14 w-14 items-center justify-center border border-gold/50 bg-porcelain"
+                    aria-hidden="true"
+                  >
+                    <span class="font-display text-lg tracking-[0.08em] text-gold-deep">{initials(testimonial.author)}</span>
+                  </span>
+                )}
                 <span class="mt-5 block font-sans text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ink">
                   {testimonial.author}
                 </span>
