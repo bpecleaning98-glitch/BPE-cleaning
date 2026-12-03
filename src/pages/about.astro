@@ -10,8 +10,8 @@ import { AIRBNB, END_OF_TENANCY_ROOMS } from '../data/work';
 import HeroPhoto from '../components/HeroPhoto.astro';
 import heroPhoto from '../assets/ai/hero-about.jpg';
 import reviewAirbnb from '../assets/work/airbnb-01.jpg';
-import reviewBuilders from '../assets/work/builders-hall-after.jpg';
-import reviewHome from '../assets/work/eot-after-24.jpg';
+import reviewGareth from '../assets/reviews/gareth-illustrative.jpg';
+import reviewBecky from '../assets/reviews/becky-illustrative.jpg';
 
 /**
  * About page. This is the trust page, so it is held to a stricter standard than
@@ -91,16 +91,18 @@ const otherTestimonials = TESTIMONIALS.filter((t) => t !== leadTestimonial);
 const leadWords = leadTestimonial ? leadTestimonial.quote.split(' ') : [];
 
 /**
- * Photos for the review cards (3 Dec). Real BPE job photos of the kind of work
- * each reference is about, NOT faces: these are real, named people and
- * companies, and pairing their words with a stock or generated face would be a
- * fabrication. When the client sends real photos of the reviewers, with their
- * consent, swap them in here. Anyone without a photo falls back to initials.
+ * Photos for the review cards (3 Dec). City Stays is a company, so it gets a
+ * real BPE job photo of a short-let. Gareth and Becky get generated portraits
+ * as placeholders until the client sends real ones (Artiom's call). Those MUST
+ * carry the "Illustrative photo" label: an unlabelled stand-in face next to a
+ * real person's name reads as the reviewer, which is a misleading review under
+ * consumer law. When real photos arrive with consent, swap them in here and
+ * drop `illustrative`. Anyone without a photo falls back to initials.
  */
-const reviewPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
+const reviewPhotos: Record<string, { src: ImageMetadata; alt: string; illustrative?: boolean }> = {
   'City Stays': { src: reviewAirbnb, alt: 'A short-let apartment BPE cleaned, window seat over the city' },
-  'Gareth Robinson': { src: reviewBuilders, alt: 'A hallway BPE cleaned after the builders left' },
-  Becky: { src: reviewHome, alt: 'A living room BPE cleaned, floor and table clear' },
+  'Gareth Robinson': { src: reviewGareth, alt: 'Illustrative portrait, not the reviewer', illustrative: true },
+  Becky: { src: reviewBecky, alt: 'Illustrative portrait, not the reviewer', illustrative: true },
 };
 
 /** Initials, used only for a reference that has no photo yet. */
@@ -360,14 +362,21 @@ const jsonLd = graph(breadcrumbs([{ name: 'About', path: PATHS.about }], Astro.s
             >
               <figcaption class="lg:pt-2">
                 {reviewPhotos[testimonial.author] ? (
-                  <Image
-                    src={reviewPhotos[testimonial.author].src}
-                    alt={reviewPhotos[testimonial.author].alt}
-                    widths={[320, 480, 640]}
-                    sizes="(min-width: 1024px) 15rem, (min-width: 640px) 20rem, 100vw"
-                    class="aspect-[4/3] w-full max-w-[20rem] object-cover lg:max-w-none"
-                    loading="lazy"
-                  />
+                  <div class="relative w-full max-w-[20rem] lg:max-w-none">
+                    <Image
+                      src={reviewPhotos[testimonial.author].src}
+                      alt={reviewPhotos[testimonial.author].alt}
+                      widths={[320, 480, 640]}
+                      sizes="(min-width: 1024px) 15rem, (min-width: 640px) 20rem, 100vw"
+                      class="aspect-[4/3] w-full object-cover"
+                      loading="lazy"
+                    />
+                    {reviewPhotos[testimonial.author].illustrative && (
+                      <span class="absolute bottom-2 left-2 bg-ink/70 px-2 py-1 font-sans text-[0.56rem] font-semibold uppercase tracking-[0.18em] text-cream">
+                        Illustrative photo
+                      </span>
+                    )}
+                  </div>
                 ) : (
                   <span
                     class="flex h-14 w-14 items-center justify-center border border-gold/50 bg-porcelain"
