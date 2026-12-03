@@ -208,13 +208,13 @@ const forceIntroDown = () => {
 if (!willPlayIntro) intro?.remove();
 // Failsafe, registered before the first fetch, so a network failure, a
 // chunk that never answers or a throw inside the animation all land on it:
-// nothing stays hidden for longer than 6 seconds. An intro that ended the
+// nothing stays hidden for longer than 7 seconds. An intro that ended the
 // way it was meant to has already taken itself off the page by then, and
 // this does nothing.
 else {
   setTimeout(() => {
     if (document.getElementById('bpe-intro')) forceIntroDown();
-  }, 6000);
+  }, 7000);
 }
 
 /* THE SCROLL CONTROL.
@@ -496,7 +496,7 @@ async function boot() {
     introTimelines.push(tl);
   };
 
-  // isConnected, not just a truthy node: the 6 second failsafe detaches the
+  // isConnected, not just a truthy node: the 7 second failsafe detaches the
   // overlay when a chunk is slow, and without this check a dynamic import
   // that lands afterwards would replay the entire intro against a node that
   // is no longer in the document, hiding the header and the hero copy behind
@@ -604,7 +604,35 @@ async function boot() {
       }
     });
 
-    const lengths = shapes.map((shape) => {
+    /* The lockup's entrance, reworked 3 Dec on Artiom's brief: the same
+     * lockup in the same place, then the same rise into the header, only
+     * drawn the way a logo sting is drawn in After Effects.
+     *   - the symbol traces itself first, its five pieces together, with a
+     *     pen thick enough to read (1.6px, it was 1.1px) on a smooth in-out
+     *   - B, P and E follow one after another
+     *   - each shape fills only once its outline has closed, and the
+     *     outline then melts into the fill, so nothing pops
+     *   - CLEANING SERVICES is not drawn (at that size a pen reads as
+     *     noise): its letters gather in from wider tracking and fade up
+     *   - one light sweep crosses the finished lockup
+     *   - under all of it, a slow push-in from 92 to 100 percent
+     */
+    const vb = (svgEl?.getAttribute('viewBox') ?? '0 0 1 1').split(/\s+/).map(Number);
+    const box = (s: SVGGraphicsElement) => {
+      try {
+        return s.getBBox();
+      } catch {
+        return { x: 0, y: 0, width: 0, height: 0 } as DOMRect;
+      }
+    };
+    const midX = (s: SVGGraphicsElement) => box(s).x + box(s).width / 2;
+    const tagline = shapes.filter((s) => box(s).y > vb[1] + vb[3] * 0.7);
+    const drawn = shapes.filter((s) => !tagline.includes(s));
+    const isSymbol = (s: SVGGraphicsElement) => midX(s) < vb[0] + vb[2] * 0.42;
+    const symbolShapes = drawn.filter(isSymbol);
+    const letterShapes = drawn.filter((s) => !isSymbol(s));
+
+    drawn.forEach((shape) => {
       // getTotalLength on a closed polygon or rect returns its perimeter,
       // which is exactly the dash we want.
       let len = 0;
@@ -616,38 +644,96 @@ async function boot() {
       shape.style.stroke = shape.classList.contains('bpe-gold')
         ? 'var(--bpe-gold, #C59A4A)'
         : 'var(--bpe-ink, #222223)';
-      shape.style.strokeWidth = `${1.1 * unitsPerPixel}`;
+      shape.style.strokeWidth = `${1.6 * unitsPerPixel}`;
+      shape.style.strokeMiterlimit = '8';
       shape.style.fillOpacity = '0';
       shape.style.strokeDasharray = `${len}`;
       shape.style.strokeDashoffset = `${len}`;
-      return len;
+    });
+    tagline.forEach((shape) => {
+      shape.style.stroke = 'none';
+      shape.style.fillOpacity = '0';
     });
 
-    // Small shapes need less time than the big diamond, or the counters of
-    // the letters snap in while the frame is still crawling. Time is shared
-    // out by the square root of the perimeter, which keeps the pen at a
-    // roughly even speed without letting the longest path dominate.
-    const maxLen = Math.max(1, ...lengths);
-    const drawTime = (len: number) => 0.3 + 0.45 * Math.sqrt(len / maxLen);
-
-    const DRAW_SPAN = 0.9; // how long the whole stagger takes to fan out
-    const step = shapes.length > 1 ? DRAW_SPAN / (shapes.length - 1) : 0;
-
+    const REVEAL = 2.25; // the push-in, done before the rise begins
     const tl = gsap
       .timeline({ delay: 0.3 })
-      // 1. the lockup breathes in, then draws itself shape by shape
-      .fromTo(introLogo, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 0);
+      .fromTo(introLogo, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power1.out' }, 0)
+      .fromTo(
+        introLogo,
+        { scale: introScale * 0.92 },
+        { scale: introScale, duration: REVEAL, ease: 'power2.out' },
+        0
+      );
     introTimelines.push(tl);
 
-    shapes.forEach((shape, i) => {
-      const at = 0.12 + i * step;
-      const d = drawTime(lengths[i]);
-      tl.to(shape, { strokeDashoffset: 0, duration: d, ease: 'power1.inOut' }, at)
-        // The fill arrives just before the pen closes the loop, so the shape
-        // is never seen as an empty outline standing on its own.
-        .to(shape, { fillOpacity: 1, duration: 0.34, ease: 'power2.out' }, at + d * 0.72)
-        .to(shape, { strokeOpacity: 0, duration: 0.28, ease: 'power1.out' }, at + d * 0.86);
-    });
+    const draw = (shape: SVGGeometryElement, at: number, d: number) => {
+      tl.to(shape, { strokeDashoffset: 0, duration: d, ease: 'power2.inOut' }, at)
+        .to(shape, { fillOpacity: 1, duration: 0.5, ease: 'power2.out' }, at + d * 0.92)
+        .to(shape, { strokeOpacity: 0, duration: 0.45, ease: 'power1.inOut' }, at + d);
+    };
+    symbolShapes.forEach((s, i) => draw(s, 0.1 + i * 0.06, 0.95));
+    letterShapes.forEach((s, i) => draw(s, 0.4 + i * 0.12, 0.85));
+
+    if (tagline.length) {
+      const centre = tagline.reduce((sum, s) => sum + midX(s), 0) / tagline.length;
+      tl.fromTo(
+        tagline,
+        { x: (_i: number, el: SVGGraphicsElement) => (midX(el) - centre) * 0.18, fillOpacity: 0 },
+        { x: 0, fillOpacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.025 },
+        1.05
+      );
+    }
+
+    /* The light sweep: a soft white band, clipped to the lockup's own
+     * shapes, crosses once from left to right. The clip copies each shape
+     * with its full transform into the svg's user space, because the
+     * artwork nests its shapes inside transformed groups. */
+    if (svgEl) {
+      const NS = 'http://www.w3.org/2000/svg';
+      const toRoot = svgEl.getScreenCTM()?.inverse();
+      const clip = document.createElementNS(NS, 'clipPath');
+      clip.id = 'bpe-intro-sweep-clip';
+      shapes.forEach((s) => {
+        const copy = s.cloneNode(false) as SVGGraphicsElement;
+        copy.removeAttribute('class');
+        copy.removeAttribute('style');
+        const own = s.getScreenCTM();
+        if (toRoot && own) {
+          const m = toRoot.multiply(own);
+          copy.setAttribute('transform', `matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);
+        }
+        clip.append(copy);
+      });
+      const grad = document.createElementNS(NS, 'linearGradient');
+      grad.id = 'bpe-intro-sweep-grad';
+      grad.innerHTML =
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/>' +
+        '<stop offset="0.36" stop-color="#fff" stop-opacity="0.2"/>' +
+        '<stop offset="0.5" stop-color="#fff" stop-opacity="0.95"/>' +
+        '<stop offset="0.64" stop-color="#fff" stop-opacity="0.2"/>' +
+        '<stop offset="1" stop-color="#fff" stop-opacity="0"/>';
+      const defs = document.createElementNS(NS, 'defs');
+      defs.append(clip, grad);
+      const bandW = vb[2] * 0.13;
+      const band = document.createElementNS(NS, 'rect');
+      band.setAttribute('x', `${vb[0] - bandW * 2}`);
+      band.setAttribute('y', `${vb[1] - vb[3] * 0.2}`);
+      band.setAttribute('width', `${bandW}`);
+      band.setAttribute('height', `${vb[3] * 1.4}`);
+      band.setAttribute('fill', 'url(#bpe-intro-sweep-grad)');
+      band.setAttribute('transform', 'skewX(-20)');
+      const sweep = document.createElementNS(NS, 'g');
+      sweep.setAttribute('clip-path', 'url(#bpe-intro-sweep-clip)');
+      sweep.append(band);
+      svgEl.append(defs, sweep);
+      tl.fromTo(
+        band,
+        { attr: { x: vb[0] - bandW * 2 } },
+        { attr: { x: vb[0] + vb[2] + bandW + vb[3] * 0.6 }, duration: 0.95, ease: 'power2.inOut' },
+        1.35
+      );
+    }
 
     /* Centre-to-centre delta into the header slot, measured at take-off,
      * not at build time, so the landing is exact whatever the viewport did
