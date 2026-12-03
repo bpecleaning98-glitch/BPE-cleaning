@@ -825,7 +825,19 @@ async function boot() {
       // re-measures on refresh. Lanes stay in their own horizontal
       // corridors, which is what lets their vertical passes never collide.
       if (frames.length) {
-        type Leg = { to: number; d: number; ease: string };
+        // `to` may be a function of the frame: the linger frame's size now
+        // follows the screen (Manifesto.astro), so where it parks has to
+        // follow its height too.
+        type Leg = { to: number | ((el: HTMLElement) => number); d: number; ease: string };
+        // Parking height for the linger frame, in viewport heights from the
+        // section's middle. 0.31 is where the old 16rem frame parked; a
+        // taller frame parks higher, so its bottom stays 5vh above the fold
+        // and the whole photo is seen. It lives in the margin, clear of the
+        // text column at every width, so parking higher cannot touch a word.
+        const park = (el: HTMLElement) =>
+          Math.min(0.31, Math.max(0.02, 0.45 - el.offsetHeight / window.innerHeight));
+        const at = (leg: Leg, el: HTMLElement) =>
+          window.innerHeight * (typeof leg.to === 'function' ? leg.to(el) : leg.to);
         const lanes: Record<string, { from: number; legs: Leg[] }> = {
           // the sprinter: constant and quick, the pace-setter the eye
           // measures the others against
@@ -851,8 +863,8 @@ async function boot() {
             from: 1.3,
             legs: [
               { to: 1.28, d: 0.24, ease: 'none' },
-              { to: 0.31, d: 0.3, ease: 'power2.out' },
-              { to: 0.26, d: 0.24, ease: 'none' },
+              { to: park, d: 0.3, ease: 'power2.out' },
+              { to: (el) => park(el) - 0.05, d: 0.24, ease: 'none' },
               { to: -1.15, d: 0.22, ease: 'power2.in' },
             ],
           },
@@ -860,23 +872,23 @@ async function boot() {
         gsap.set(frames, { opacity: 1 });
         frames.forEach((el) => {
           const lane = lanes[el.dataset.lane || 'mid'] || lanes.mid;
-          let at = 0;
+          let start = 0;
           lane.legs.forEach((leg, i) => {
             if (i === 0) {
               tl.fromTo(
                 el,
                 { y: () => window.innerHeight * lane.from },
-                { y: () => window.innerHeight * leg.to, ease: leg.ease, duration: leg.d },
+                { y: () => at(leg, el), ease: leg.ease, duration: leg.d },
                 0
               );
             } else {
               tl.to(
                 el,
-                { y: () => window.innerHeight * leg.to, ease: leg.ease, duration: leg.d },
-                at
+                { y: () => at(leg, el), ease: leg.ease, duration: leg.d },
+                start
               );
             }
-            at += leg.d;
+            start += leg.d;
           });
         });
       }

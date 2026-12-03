@@ -83,15 +83,23 @@ const seoLine =
       the scroll direction, each in its own lane and at its own speed, from
       below the fold to above it (motion.ts drives them on the pinned scrub).
       Hidden until the script launches them; decorative only. */}
-  <div class="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
+  {/* --m is the free margin between the page edge and the centred 56rem text
+      column. The shower and window frames size from it (3 Dec, Artiom: on a
+      big monitor they sat tiny in a huge empty margin, "people with glasses
+      have to see our work"), so they grow with the screen and still stop
+      short of the words. */}
+  <div class="pointer-events-none absolute inset-0 hidden [--m:calc((100vw-56rem)/2)] xl:block" aria-hidden="true">
     <div class="m-frame absolute right-[-2rem] top-1/2 w-[24rem] border border-ink/10 opacity-0 2xl:w-[28rem]" data-lane="fast">
       <Image src={imgHall} alt="" class="h-full w-full object-cover" widths={[768, 896]} sizes="448px" format="webp" quality={74} />
     </div>
     <div class="m-frame absolute left-[-3rem] top-1/2 w-[22rem] border border-ink/10 opacity-0 2xl:w-[26rem]" data-lane="mid">
       <Image src={imgKitchen} alt="" class="h-full w-full object-cover" widths={[704, 832]} sizes="416px" format="webp" quality={74} />
     </div>
-    <div class="m-frame absolute right-[14%] top-1/2 w-[19rem] border border-ink/10 opacity-0 2xl:w-[22rem]" data-lane="slow">
-      <Image src={imgShower} alt="" class="h-full w-full object-cover" widths={[608, 704]} sizes="352px" format="webp" quality={74} />
+    {/* Right lane, nearer the edge than the old 14%: as wide as the margin
+        allows with 2.5rem kept clear of the text, never under 20rem, at most
+        30rem. */}
+    <div class="m-frame absolute right-[5vw] top-1/2 w-[clamp(20rem,calc(var(--m)-5vw-2.5rem),30rem)] border border-ink/10 opacity-0" data-lane="slow">
+      <Image src={imgShower} alt="" class="h-full w-full object-cover" widths={[640, 960]} sizes="(min-width: 1900px) 480px, 320px" format="webp" quality={74} />
     </div>
     {/* The fourth frame owns the lower-left CORNER, bleeding off the page
         edge like the reference frames do. The first position (left-26%) was
@@ -102,8 +110,13 @@ const seoLine =
         motion.ts waits below the fold until the kitchen has cleared the
         zone, so their passes cannot meet. airbnb-01 is the bright window
         shot the hero freed up when it switched to the stock photograph. */}
-    <div class="m-frame absolute left-[-4.5rem] top-1/2 w-[16rem] border border-ink/10 opacity-0 2xl:w-[20rem]" data-lane="linger">
-      <Image src={imgWindow} alt="" class="h-full w-full object-cover" widths={[608, 704]} sizes="352px" format="webp" quality={74} />
+    {/* Width follows the margin: right edge 2rem short of the text column,
+        never under 15rem, at most 40rem (about 570px showing on a
+        big monitor, where it used to show 250px). Its parking height in
+        motion.ts follows its own height, so a bigger frame parks higher and
+        stays whole on screen. */}
+    <div class="m-frame absolute left-[-4.5rem] top-1/2 w-[clamp(15rem,calc(var(--m)+2.5rem),40rem)] border border-ink/10 opacity-0" data-lane="linger">
+      <Image src={imgWindow} alt="" class="h-full w-full object-cover" widths={[640, 960, 1280]} sizes="(min-width: 1900px) 640px, (min-width: 1536px) 400px, 256px" format="webp" quality={74} />
     </div>
   </div>
 
